@@ -1,0 +1,11 @@
+BBV economies: 1728
+DSIC comparisons: 3125
+binary project cases: 12005
+burn extremizers: 540
+feasible service deviations: 40839
+joint constructions: 12005
+normalized profiles: 1715
+service extremizers: 60
+tax and transfer checks: 4272
+two-level profiles: 4320
+PASS (exact integer and rational arithmetic)

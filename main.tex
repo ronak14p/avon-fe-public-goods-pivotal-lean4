@@ -1,0 +1,593 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1in,bottom=1in,left=1.21in,right=1.21in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor,fancyhdr,tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Free riding and pivotal taxes at fixed dispersion},pdfsubject={Public goods, neutrality and exact finite-population bounds}}
+\definecolor{navy}{HTML}{183449}
+\definecolor{sea}{HTML}{006C69}
+\definecolor{orange}{HTML}{B34820}
+\definecolor{slate}{HTML}{486277}
+\definecolor{mist}{HTML}{D7E2E6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}PUBLIC ECONOMICS}
+\fancyhead[R]{\small\color{slate}Free riding and pivotal taxes}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\pagehead}[1]{\clearpage\section[#1]{\color{navy}#1}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\lean}[1]{\par\medskip\noindent{\raggedright\color{slate}\small Lean proofs\quad #1\par}\par}
+\newcommand{\figcap}[2]{\par\noindent{\color{slate}\small\textbf{Figure #1.} #2}\par}
+\pgfplotsset{paper/.style={width=.94\linewidth,height=6.6cm,axis lines=left,
+  axis line style={slate},tick label style={font=\small},label style={font=\small},
+  yticklabel={\pgfmathprintnumber[fixed,precision=2]{\tick}},ymajorgrids,grid style={mist},tick align=outside,legend style={draw=none,font=\small}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\linespread{1.15}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{sea}PUBLIC ECONOMICS\hfill FORMAL THEORY}\par
+\vspace{6pt}\hrule height .6pt\vspace{17pt}
+\noindent{\huge\bfseries\color{navy}Free riding and pivotal taxes\\[4pt]at fixed dispersion}\par
+\vspace{10pt}
+\noindent{\large Finite populations, neutral transfers and sharp loss bounds}\par
+\vspace{14pt}
+\noindent\textbf{Abstract}\quad
+How much provision can voluntary finance lose, and how much surplus can
+a truthful public decision burn, when only the mean and range of values
+are known? For a continuous service with quadratic cost, the largest
+valuation determines equilibrium provision. For an endowed binary
+project, the pivotal tax depends on a tail of the valuation distribution.
+We derive exact finite-population bounds for both losses. At fiscal
+indifference the largest tax share equals the relative range times
+$\lfloor n^2/4\rfloor/n^2$. Away from indifference the maximizing number
+of taxpayers changes in integer steps. Fixing the voluntary service level
+as well gives a sharper joint bound attained with at most three values.
+We also formalize the Samuelson rule, equilibrium uniqueness under
+normal demand, contributor neutrality and the incentive and participation
+properties of the pivotal mechanism. The proofs use real primitives in
+Lean 4. Exact rational calculations check the constructions independently.
+
+\topic{What dispersion tells a planner}
+Consider eight residents whose values average one and span one unit.
+Seven values of $9/8$ and one of $1/8$ leave even the largest contributor
+willing to finance only $9/8$ units of a service whose efficient scale is
+eight. At a binary decision with a one-unit refund per resident, these
+same values generate $7/8$ in total pivotal charges. Four values each of
+$3/2$ and $1/2$ generate two units. Mean and range have stayed fixed.
+
+The distinction matters for policy. A transfer among donors can leave a
+public good unchanged. A change in the distribution of willingness to pay
+can instead move both the voluntary quantity and the costs of truthful
+choice. The results below separate income effects from changes in tastes
+and identify which distributions attain each bound.
+
+\topic{Keywords} Public goods, Nash equilibrium, crowding out, VCG, formal proof.\\
+\noindent\textbf{JEL classifications}\quad D61, D71, H41.
+
+\pagehead{Two instruments and two denominators}
+Let $n\ge2$ and write $v_i$ for nonnegative values. In the quantitative
+results we fix
+\[
+ \sum_{i=1}^n v_i=n,\qquad \max_i v_i-\min_i v_i=d,\qquad 0\le d\le1 .
+\]
+For raw values of positive mean $\mu$, divide values and the binary
+refund by $\mu$. In the quadratic model measure service in units of
+$\mu$ and gifts in units of $\mu^2$. Both loss shares are invariant.
+The upper restriction on the relative range guarantees that every
+centered construction used below has nonnegative values.
+
+\topic{Voluntary finance}
+A perfectly divisible service $q$ costs $q^2$ and delivers benefit
+$2v_i q$ to resident $i$. One dollar of gift costs one dollar of private
+consumption. Let $q^*$ maximize total net benefit and $q^N$ denote a Nash
+quantity. We study the missing fractions of service and of expenditure,
+\[
+ L_q=1-q^N/q^*,\qquad L_G=1-(q^N/q^*)^2 .
+\]
+Their maxima occur together. The service floor is $1+d/n$ and the
+efficient scale is $n$. A welfare loss would have a different formula.
+
+\topic{A public endowment}
+The community may build once or distribute its endowment $nc$ equally,
+where $c\ge0$. Values for these alternatives are $v_i$ and $c$.
+The endowment already pays for construction. Let $B$ denote the sum
+of additional pivotal taxes. Disposal of these taxes destroys the share
+\[
+ L_B=\frac{B}{n\max\{1,c\}}
+\]
+of the best gross alternative. This denominator stays positive even
+at a tie. Dividing by the incremental gain from building would be
+undefined there. The endowment itself is excluded from $B$.
+
+\topic{Relation to earlier results}
+Samuelson \cite{sam} studies efficient public expenditure.
+Warr \cite{warr} and Bergstrom, Blume and Varian \cite{bbv} study the
+response of gifts to income changes. Clarke \cite{clarke} supplies the
+pivotal principle. Guo \cite{guo} optimizes the return of revenue in
+public projects. Here the payment rule is fixed. Our contribution is
+the conditional extremal calculation, including a common population
+with prescribed voluntary output. Its endpoint construction is closely
+related to classical majorization \cite{hlp}. We use direct finite sums.
+
+\pagehead{The Samuelson benchmark}
+A public service is consumed jointly. Increasing its level changes every
+resident's benefit even when only one person's payment changes. With
+transferable private consumption, efficiency of the service decision
+therefore means maximizing aggregate benefit less cost.
+
+\begin{prop}[Continuous and binary rules]
+Let $W(y)=\sum_i u_i(y)-C(y)$ on $y\ge0$. At $q>0$ let the derivatives
+be $m_i=u_i'(q)$ and $c'=C'(q)$. Suppose
+\[
+ W(y)\le W(q)+\Big(\sum_i m_i-c'\Big)(y-q)\qquad(y\ge0).
+\]
+Then $q$ is optimal exactly when $\sum_i m_i=c'$.
+For a binary change with aggregate incremental benefit $V$ and cost
+$C_0$, adoption is optimal exactly when $V\ge C_0$ and rejection exactly
+when $V\le C_0$.
+\end{prop}
+\begin{proof}
+The derivative of a finite sum is the sum of the derivatives. An interior
+maximum is local in an open neighborhood, so its derivative vanishes.
+Conversely, a zero slope in the displayed supporting inequality bounds
+every feasible value by $W(q)$. For the binary problem subtract the value
+of rejection from both alternatives. The two resulting numbers are
+$V-C_0$ and zero.
+\end{proof}
+
+The supporting inequality is the property of concavity needed for
+sufficiency. It is stated explicitly because a stationary point of an
+arbitrary technology need not maximize surplus. A zero quantity calls
+for a boundary argument. The next specialization handles it directly.
+
+\topic{An exact quadratic benchmark}
+Write $V=\sum_i v_i$. Here $W(q)=2Vq-q^2$ and
+\[
+ W(V)-W(y)=(V-y)^2 .
+\]
+When $V\ge0$ this proves global optimality and uniqueness, including
+$V=0$. The Samuelson equality $2\sum_i v_i=2q$ identifies the same point.
+At the normalized mean, the first-best surplus is $n^2$. Hence the
+fraction of surplus lost at quantity $q$ is $(1-q/n)^2$. For example, buying three quarters of the efficient quantity leaves $7/16$ of efficient expenditure unspent but destroys only $1/16$ of net surplus.
+
+\lean{\code{marginal_rule}, \code{continuous_samuelson}, \code{discrete_samuelson},
+\code{aggregate}, \code{efficient}.}
+
+\pagehead{What a voluntary contributor controls}
+Let nonnegative gifts $g_i$ finance $q^2=\sum_i g_i$, with $q\ge0$.
+Given the others' expenditure $R_i=q^2-g_i$, a deviation to $y$ costs
+$y^2-R_i$. It is available exactly when $y\ge0$ and $y^2\ge R_i$.
+This change of variables includes a complete withdrawal of one's gift.
+
+\begin{prop}[Voluntary equilibrium]
+For nonnegative values, a feasible profile is Nash precisely when
+\[
+ v_i\le q\quad\text{for all }i,\qquad g_i>0\ \Longrightarrow\ v_i=q .
+\]
+Consequently $q^N=\max_i v_i$. Any division of the required expenditure
+among maximizers is an equilibrium. If two values are strictly positive,
+$q^N<q^*$.
+\end{prop}
+\begin{proof}
+At $y$ the deviator receives $v_i^2+R_i-(y-v_i)^2$. If $v_i>q$,
+the resident can buy $v_i$. If $v_i<q$ and the resident pays a positive
+amount, moving down to $\max\{v_i,\sqrt{R_i}\}$ strictly improves utility.
+Conversely a payer is at the unconstrained peak and a nonpayer faces a
+lower bound $q$ weakly above that peak. Neither can gain.
+
+Positive output requires a payer. At zero output every value must vanish.
+Funding by a single maximizer proves existence. A second strictly positive
+value makes the sum strictly larger than the maximum.
+\end{proof}
+
+\begin{thm}[Sharp underprovision]
+For the prescribed mean and range,
+\[
+ \max L_q=1-\frac{1+d/n}{n},\qquad
+ \max L_G=1-\left(\frac{1+d/n}{n}\right)^2 .
+\]
+\end{thm}
+\begin{proof}
+With $M=\max_i v_i$ the sum of the gaps $M-v_i$ is $n(M-1)$.
+One gap equals $d$, so $M\ge1+d/n$. Set $n-1$ values equal to the lower
+bound on $M$ and the last equal to $M-d$. These values sum to $n$ and
+the last is at least $1/n$. Funding by any top resident attains both
+bounds. Equal values are included.
+\end{proof}
+
+\lean{\code{nash_iff}, \code{nash_peak}, \code{nash_attain}, \code{strict_underprovision},
+\code{normalized_strict}, \code{service_floor}, \code{riding_upper}, \code{riding_attain}.}
+
+\pagehead{Unique equilibrium with income effects}
+The previous model permits several divisions of gifts. To study uniqueness
+we now use the normal-demand environment of \cite{bbv}. Each resident
+has wealth $w_i\ge0$. Gifts buy the public good at a unit price and
+government supplies $B_0\ge0$. Write $Q=B_0+\sum_i g_i$ and $R_i=Q-g_i$.
+A household with full income $s=w_i+R_i$ and desired total public
+consumption $f_i(s)$ has constrained demand
+\[
+ g_i=\pos{f_i(w_i+R_i)-R_i},\qquad \pos{x}=\max\{x,0\}.
+\]
+This demand specification assumes a single peak on the full-income
+budget line. Let $x_i(t)$ be desired private consumption when desired
+public consumption is $t$. Assume $x_i$ is continuous, nondecreasing,
+$x_i(0)=0$, and $f_i$ is strictly increasing with
+$f_i(t+x_i(t))=t$. The formal demand identity uses real extensions of
+these schedules. Negative consumption is never chosen.
+
+\begin{prop}[Existence and uniqueness]
+The equilibrium gift vector is unique and is characterized by
+\[
+ g_i=\pos{w_i-x_i(Q)},\qquad
+ Q=F(Q),\quad F(t)=B_0+\sum_i\pos{w_i-x_i(t)} .
+\]
+\end{prop}
+\begin{proof}
+For an active donor $f_i(w_i+R_i)=Q$ is equivalent by injectivity to
+$w_i+R_i=Q+x_i(Q)$. At zero gift the corresponding weak inequality
+is equivalent by strict monotonicity. This proves the characterization.
+
+The continuous function $F$ is nonincreasing and $F(B_0)\ge B_0$.
+At the upper endpoint $u=F(B_0)$ we have $F(u)\le u$. The intermediate
+value theorem applied to $t-F(t)$ gives a root in $[B_0,u]$. Two ordered
+roots would be ordered in reverse by $F$, hence coincide. Every individual
+gift is then pinned down. Since $Q\ge0$, the private schedule is
+nonnegative and each gift lies in $[0,w_i]$.
+\end{proof}
+
+\topic{A utility check}
+For utility $(w_i-g_i)(R_i+g_i)$ the choice is the projection of
+$(w_i-R_i)/2$ onto $[0,w_i]$. This gives $x_i(t)=t$. The formal proof
+checks all unilateral choices in that interval.
+
+\lean{\code{demand_equilibrium}, \code{bbv_exists}, \code{bbv_unique},
+\code{bbv_feasible}, \code{cobb_best}.}
+
+\pagehead{Which transfers leave provision unchanged?}
+Let $t_i$ be a signed lump-sum tax. A negative entry is a transfer to
+the household. The government changes provision by $\sum_i t_i$.
+Require $B_0+\sum_i t_i\ge0$, $t_i\le g_i$, and $t_i=0$ whenever
+$g_i=0$. These restrictions refer to the original equilibrium.
+
+\begin{prop}[Warr and BBV neutrality]
+Post-transfer equilibrium gifts are $g_i'=g_i-t_i$. Total provision and
+each household's private consumption are unchanged.
+\end{prop}
+\begin{proof}
+Substitution gives
+\[
+ B_0+\sum_i t_i+\sum_i(g_i-t_i)=Q,\qquad
+ (w_i-t_i)-(g_i-t_i)=w_i-g_i .
+\]
+An affected household originally satisfied $w_i-x_i(Q)=g_i>0$.
+Its new desired gift is $\pos{g_i-t_i}=g_i-t_i$. For everyone else
+both the schedule and income at $Q$ are unchanged. These identities
+verify equilibrium. Uniqueness follows from the preceding proposition.
+\end{proof}
+
+When the sum of taxes is zero this is a redistribution among donors.
+For nonnegative taxes it is dollar-for-dollar crowding out. Equality
+$t_i=g_i$ permits a donor to leave the active set at the boundary.
+
+\topic{A boundary calculation}
+Take $x_i(Q)=Q$, wealth $(8,7,2)$ and no initial provision. The initial
+solution has $Q=5$ and gifts $(3,2,0)$. Each row below is a separate
+intervention starting from this same equilibrium.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & $t$ & Government & Private gifts & Total\\
+\midrule
+Redistribution & $(2,-2,0)$ & 0 & $(1,4,0)$ & 5\\
+Tax at the limit & $(3,0,0)$ & 3 & $(0,2,0)$ & 5\\
+Tax past the limit & $(4,0,0)$ & 4 & $(0,3/2,0)$ & $11/2$\\
+Tax on a nonpayer & $(0,0,1)$ & 1 & $(8/3,5/3,0)$ & $16/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third row solves $Q=4+7-Q$. In the fourth, both original donors
+still pay, giving $Q=1+15-2Q$. The cap and the incidence restriction
+each have economic content. Neither last row qualifies for the theorem.
+
+\lean{\code{neutrality}, \code{bbv_unique}. The table is a worked example.}
+
+\pagehead{What the pivotal tax buys}
+Fix the reports of all residents except $i$. Let $R$ denote their total
+reported value for construction and $S=(n-1)c$ their total refund.
+A report $a$ by $i$ selects construction when $a+R\ge c+S$.
+For decision $D$, let $H(D)$ be $R$ for construction and $S$ for refund.
+Write $u_i(D)$ for $v_i$ or $c$, respectively. The pivotal charge is
+\[
+ T_i(D)=\max\{R,S\}-H(D).
+\]
+It equals the loss in the others' reported objective from implementing
+$D$ instead of their favorite alternative. Ties among their alternatives
+therefore generate zero tax.
+
+\begin{prop}[Pivotal mechanism]
+Truthful reporting is weakly dominant. The truthful decision maximizes
+gross value. Each charge is nonnegative and each truthful payoff is at
+least zero when $v_i,c\ge0$.
+\end{prop}
+\begin{proof}
+For either possible decision the resident's payoff is
+\[
+ u_i(D)-T_i(D)=u_i(D)+H(D)-\max\{R,S\}.
+\]
+Only the first two terms vary with the decision. A truthful report
+selects their maximum, which no other report can improve. At a truthful
+profile these two terms sum to the social objective. Each charge is a
+maximum less one of its entries. Finally, truthful utility is
+$\max\{v_i+R,c+S\}-\max\{R,S\}\ge0$ by coordinatewise monotonicity.
+\end{proof}
+
+\topic{Participation and the budget}
+Individual rationality here compares participation with a zero outside
+payoff. A departing resident has no guaranteed entitlement. In fact,
+take $v_i=0$, $c=1$, $R=3$ and $S=1$. The project is built and resident
+$i$ pays no tax but receives zero, below a guaranteed refund of one.
+Thus an unconditional refund guarantee would change the result.
+
+The community spends or returns its initial endowment in full. Its
+remaining balance before disposal is $\sum_iT_i\ge0$. Gross allocative
+efficiency and a positive loss after disposal can hold together.
+The dominance proof uses an unrestricted deviation, even if the other
+reports fall outside the normalized family used to study tax magnitudes.
+
+\lean{\code{pivot_identity}, \code{dsic}, \code{efficient}, \code{pivot_ir},
+\code{refund_floor_fails}, \code{no_deficit}, \code{surplus_nonneg}.}
+
+\pagehead{The sharp tax share at fixed range}
+Orient the deviations toward the selected alternative. Put $z_i=v_i-1$
+if $c\le1$ and $z_i=1-v_i$ otherwise. Either vector sums to zero and
+spans $d$. Write $r=(n-1)|1-c|$. On construction, the tax is
+$\pos{(n-1)c-(n-v_i)}$. On refund it is
+$\pos{n-v_i-(n-1)c}$. In both cases
+\[
+ B=\sum_i\pos{z_i-r}.
+\]
+Thus only residents strictly above a common threshold pay a tax.
+
+\begin{thm}[Exact burn envelope]
+At fixed $n,d,c$ the maximum share destroyed by pivotal payments is
+\[
+ \boxed{\displaystyle
+ \max L_B=\frac{1}{n\max\{1,c\}}
+       \max_{1\le k<n} k\pos{\frac{n-k}{n}d-r}.}
+\]
+Every candidate score in the finite maximum is realized by an
+admissible valuation profile.
+\end{thm}
+\begin{proof}
+For a set $A$ of $k$ residents, centering gives
+\[
+ n\sum_{i\in A}z_i
+ =\sum_{i\in A}\sum_{j\notin A}(z_i-z_j)\le k(n-k)d .
+\]
+Take $A=\{i:z_i>r\}$. If empty there is nothing to bound. Otherwise
+$k<n$ because the mean is zero and $r\ge0$. Subtracting $kr$ from
+the block bound gives the desired score.
+
+Conversely choose any $k$ residents and give them oriented deviation
+$h_k=(n-k)d/n$. Assign the remaining residents $h_k-d=-kd/n$.
+These deviations sum to zero and span $d$ even when $d=0$. Reversing
+the orientation gives nonnegative values since $d\le1$. Only the upper
+group can pay, and each of its members pays $\pos{h_k-r}$. Choosing a
+maximizing integer proves attainment.
+\end{proof}
+
+The construction provides an exact test for a zero bill. All admissible
+profiles pay zero if and only if $r\ge(n-1)d/n$, equivalently
+$|1-c|\ge d/n$. Below this threshold a single high oriented value
+already gives a positive bill.
+
+\lean{\code{project_valid}, \code{oriented_cover}, \code{burn_formula},
+\code{block_bound}, \code{excess_upper}, \code{split_band}, \code{split_excess},
+\code{burn_frontier}.}
+
+\pagehead{How many residents can be pivotal?}
+At fiscal indifference $c=1$, the total tax equals half the sum of
+absolute deviations from one. The finite maximum reduces to maximizing
+$k(n-k)$, so
+\[
+ \max L_B=d\,\frac{\lfloor n^2/4\rfloor}{n^2}
+ =\begin{cases}d/4&n\text{ even},\\
+ (d/4)(1-1/n^2)&n\text{ odd}.\end{cases}
+\]
+The Lean theorem \code{tie_score} verifies the integer maximizer $\lfloor n/2\rfloor$. This is also the maximum over all refunds, since moving away from one
+weakly reduces every score and weakly raises the denominator.
+
+For $d>0$ and positive maximum tax, the untruncated score is
+$k(d-r)-dk^2/n$. Completing the square places the real vertex at
+$n(d-r)/(2d)$. A nearest admissible integer maximizes the score, with
+both choices valid at a half-integer. The maximizing number of taxpayers
+can fall as the decision becomes less sensitive to any single report.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[paper,xmin=0,xmax=1,ymin=0,ymax=.28,
+ xlabel={Threshold $r$},ylabel={Tax divided by eight},
+ xtick={0,.125,.375,.625,.875,1},xticklabel style={font=\footnotesize},
+ scaled ticks=false,xticklabel={\pgfmathprintnumber[fixed,precision=3]{\tick}},
+ ytick={0,.05,.1,.15,.2,.25}]
+\addplot[slate,densely dashed] coordinates {(0,.109375) (.875,0)};
+\addplot[slate,densely dashed] coordinates {(0,.1875) (.75,0)};
+\addplot[slate,densely dashed] coordinates {(0,.234375) (.625,0)};
+\addplot[slate,densely dashed] coordinates {(0,.25) (.5,0)};
+\addplot[sea,very thick,mark=*,mark size=1.5pt] coordinates
+ {(0,.25) (.125,.1875) (.375,.09375) (.625,.03125) (.875,0) (1,0)};
+\node[orange,font=\small] at (axis cs:.085,.245) {$k=4$};
+\node[orange,font=\small] at (axis cs:.27,.164) {$3$};
+\node[orange,font=\small] at (axis cs:.50,.088) {$2$};
+\node[orange,font=\small] at (axis cs:.75,.043) {$1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\figcap{1}{Eight residents, range one and construction selected.
+The dashed lines show the positive portions of four candidate bills.
+The solid line takes their maximum. Labels give the number paying on
+each open segment with positive tax.}
+
+\topic{A decision away from the tie}
+Let $c=27/28$. Then $r=1/4$. For $n=8$ and $d=1$ the maximizing
+integer is three. Values $13/8$ for three residents and $5/8$ for five
+give each upper resident a bill of $3/8$. The total tax is $9/8$ and the
+loss share $9/64$. Reversing the deviations and taking $c=29/28$
+produces the same bill on refund, with a larger gross denominator.
+
+\pagehead{A joint bound at a given voluntary quantity}
+Suppose construction is selected. Knowing the voluntary quantity
+$q^N=1+p$ pins down the upper deviation $p$. At fixed range the lower
+deviation is $-b$, where $b=d-p$. If $d>0$ the feasible interval is
+$d/n\le p\le(n-1)d/n$. The lower limit follows from the service floor.
+For the upper limit apply the same gap argument to the reflected values.
+
+\begin{thm}[Conditional frontier]
+Let $n\ge3$, $p,b\ge0$ and $p+b=d\le1$. Choose $1\le k\le n-2$ so that
+\[
+ t=(n-k-1)b-kp\in[-b,p].
+\]
+For $c\le1$ the largest bill at the given quantity and range is
+\[
+ J=k\pos{p-r}+\pos{t-r}.
+\]
+The same population attains this bill and admits a voluntary Nash
+equilibrium at $1+p$.
+\end{thm}
+\begin{proof}
+For $d>0$ feasibility gives $1\le nb/d\le n-1$. Set
+$k=\min\{n-2,\lfloor nb/d\rfloor\}$. The inequalities
+$kd\le nb\le(k+1)d$ give the required bounds on $t$.
+For $d=0$ choose $k=1$.
+
+If $m$ people pay and $m\le k$, each pays at most $\pos{p-r}$.
+If $m\ge k+1$, the remaining $n-m$ deviations sum to at least
+$-(n-m)b$. Centering therefore gives
+\[
+ B\le(n-m)b-mr\le(n-k-1)b-(k+1)r=k(p-r)+t-r\le J .
+\]
+Now assign $k$ residents deviation $p$, one deviation $t$, and the
+remaining $n-k-1$ deviation $-b$. These entries sum to zero. Both
+endpoints occur, the tax is $J$, and one top resident can finance the
+entire voluntary service.
+\end{proof}
+
+For $n=2$ the deviations must be $\pm d/2$ and the bill is
+$\pos{d/2-r}$. On refund the same sum bound applies after reflection.
+Then the upper oriented endpoint identifies the \emph{minimum} value,
+so the voluntary quantity is $1+b$.
+
+\lean{\code{joint_upper}, \code{three_sum}, \code{joint_attain}, \code{joint_project}.
+The choice of integer and the two-person reduction follow by hand.}
+
+\pagehead{Reading the conditional frontier}
+At the smallest feasible voluntary quantity, $p=d/n$, all residents
+except one have the upper value. On construction they can all escape
+the tax whenever $r\ge d/n$. The largest service shortfall can therefore
+coexist with a zero pivotal bill even though another population with
+the same range pays strictly positive taxes.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[paper,height=6.95cm,xmin=.105,xmax=.90,ymin=0,ymax=.17,
+ xlabel={Upper deviation $p=q^N-1$},ylabel={Maximum tax share},
+ xtick={.125,.25,.375,.5,.625,.75,.875},
+ xticklabel={\pgfmathprintnumber[fixed,precision=3]{\tick}},
+ ytick={0,.05,.10,.15},scaled ticks=false]
+\addplot[orange,densely dashed,thick] coordinates {(.125,.140625) (.875,.140625)};
+\addplot[sea,very thick] coordinates {
+(.125,0) (.25,0) (.375,.078125) (.39285714,.07142857)
+(.5,.125) (.53571429,.10714286) (.625,.140625) (.67857143,.10714286)
+(.75,.125) (.82142857,.07142857) (.875,.078125)};
+\addplot[only marks,mark=*,sea,mark size=2pt] coordinates {
+(.125,0) (.25,0) (.375,.078125) (.5,.125) (.625,.140625) (.75,.125) (.875,.078125)};
+\node[orange,font=\small] at (axis cs:.30,.153) {Range alone};
+\node[sea,font=\small] at (axis cs:.48,.039) {Range and peak};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\figcap{2}{Conditional tax share for $n=8$, $d=1$ and $c=27/28$.
+Dots indicate two-value distributions. Between dots an intermediate
+resident absorbs the change in the mean constraint. The dashed line
+is the unconditional bound at this refund.}
+
+\topic{Why the slope changes}
+Between consecutive two-value points $k$ remains constant.
+As $p$ increases, $b$ falls one for one and $t$ falls at rate $n-1$.
+When the intermediate resident also pays, total tax changes at rate
+$k-(n-1)$. Once that resident stops paying, the rate becomes $k$
+provided $p>r$. These two rates account for the local minima.
+
+\topic{An interior witness}
+At $p=7/16$ take $b=9/16$ and $k=4$. The intermediate deviation is
+$-1/16$. Four residents value construction at $23/16$, one at $15/16$
+and three at $7/16$. The four taxpayers each pay $3/16$, so the share
+is $3/32$. One top resident can buy service $23/16$ at expenditure
+$529/256$. Both statements concern the same values under distinct
+financing arrangements. No interpersonal comparison of their utility
+levels across the two arrangements is required.
+
+\pagehead{Verification and scope}
+The Lean development uses real numbers and finite index types.
+Its 39 named theorems include intermediate identities and the explicit
+refund counterexample. The audit queries all 63 top-level declarations
+in the development. The only reported dependencies are
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The proofs of the envelopes use arbitrary block sums and explicit
+witnesses. The integer rounding arguments, examples and plotted
+interpolations are mathematical consequences presented in the text.
+
+\topic{Independent finite checks}
+The rational verifier computes the objective of the other residents
+by deleting each resident in turn. It generates all sorted grids of
+length two through seven with entries in $\{0,\ldots,6\}$ and minimum
+zero, then centers and divides the deviations by six. Seven refund
+settings yield 12,005 cases. It separately checks 4,320 two-level
+profiles through size sixteen. A second routine enumerates all active
+sets for 1,728 three-household economies with linear private schedules.
+These checks exercise tie conventions, crowding out and attainment.
+They are finite tests. The universality statements come from the proofs.
+
+\topic{Limits}
+A larger relative range can exclude some reflected profiles through
+nonnegativity. The present formulas need not be sharp there. Wealth
+constraints can prevent a top resident from financing the service.
+The uniqueness result uses the inverse demand schedules, while the
+sharp service bound uses quasilinear utility. The two assumptions play
+different roles. No claim of uniqueness of individual quasilinear gifts
+or of incentive compatibility for voluntary provision is needed.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+
+\raggedright\begin{thebibliography}{9}
+
+\setlength{\itemsep}{3pt}
+\bibitem{bbv} T. Bergstrom, L. Blume and H. Varian (1986).
+On the private provision of public goods.
+\emph{Journal of Public Economics} 29(1), 25--49.
+\href{https://doi.org/10.1016/0047-2727(86)90024-1}{doi 10.1016/0047-2727(86)90024-1}.
+\bibitem{clarke} E. H. Clarke (1971). Multipart pricing of public goods.
+\emph{Public Choice} 11, 17--33.
+\href{https://doi.org/10.1007/BF01726210}{doi 10.1007/BF01726210}.
+\bibitem{guo} M. Guo (2019). An asymptotically optimal VCG redistribution
+mechanism for the public project problem. \emph{IJCAI}, 315--321.
+\href{https://doi.org/10.24963/ijcai.2019/45}{doi 10.24963/ijcai.2019/45}.
+\bibitem{hlp} G. H. Hardy, J. E. Littlewood and G. P\'olya (1952).
+\emph{Inequalities}, second edition. Cambridge University Press, Theorem 108.
+\bibitem{sam} P. A. Samuelson (1954). The pure theory of public expenditure.
+\emph{Review of Economics and Statistics} 36(4), 387--389.
+\href{https://doi.org/10.2307/1925895}{doi 10.2307/1925895}.
+\bibitem{warr} P. G. Warr (1983). The private provision of a public good is
+independent of the distribution of income. \emph{Economics Letters} 13(2--3),
+207--211. \href{https://doi.org/10.1016/0165-1765(83)90087-3}{doi 10.1016/0165-1765(83)90087-3}.
+\end{thebibliography}
+\endgroup
+\end{document}
